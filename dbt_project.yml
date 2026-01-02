@@ -1,0 +1,18 @@
+name: 'recce'
+version: '0.1.0'
+config-version: 2
+
+require-dbt-version: [">=1.6.0", "<2.0.0"]
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+models:
+  recce:
+    +materialized: table
+
+vars:
+  # Set to true to disable metadata upload in on-run-end hook
+  disable_recce_metadata_upload: false
+  # Package version for compatibility tracking
+  recce_package_version: "0.1.0"
